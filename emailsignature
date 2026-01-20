@@ -124,9 +124,9 @@
                     
                     {/* --- SIDEBAR EDITOR --- */}
                     <div className="w-full md:w-96 bg-white border-r border-gray-200 shadow-lg z-10 flex flex-col h-auto md:h-screen sticky top-0">
-                        <div className="p-6 bg-blue-900 text-white">
-                            <h1 className="text-xl font-bold">Signature Builder</h1>
-                            <p className="text-blue-200 text-sm mt-1">Heritage College</p>
+                        <div className="p-6 bg-white border-b border-gray-200">
+                            <img src="https://assets.sgroup.com.au/asv/heritage/logo.png" alt="Heritage College" className="h-16 mb-3" />
+                            <h1 className="text-xl font-bold text-blue-900">Signature Builder</h1>
                         </div>
 
                         <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scroll">
@@ -251,21 +251,6 @@
                                     <li>Go to Gmail Settings {'>'} General {'>'} Signature and paste.</li>
                                     <li>For Mac Mail, use the <strong>HTML File</strong> button.</li>
                                 </ul>
-                            </div>
-
-                            <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                                <div className="flex items-start space-x-3">
-                                    <div className="flex-shrink-0">
-                                        <svg className="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <p className="text-xs text-gray-600">
-                                            You can also <a href="#" className="text-blue-600 hover:underline font-medium">watch this video</a> which will explain how to use the new tool.
-                                        </p>
-                                    </div>
-                                </div>
                             </div>
                         </div>
 
