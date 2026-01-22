@@ -43,13 +43,13 @@
             const [copied, setCopied] = React.useState(false);
             const [loadingImg, setLoadingImg] = React.useState(false);
             
-            // Initial Data with Requested Defaults
+            // Initial Data with Empty Defaults (Placeholders)
             const [formData, setFormData] = React.useState({
-                name: 'Tam Dobson',
-                role: 'Executive Administrator',
-                secondaryRole: 'PA to Principal',
+                name: '',
+                role: '',
+                secondaryRole: '',
                 campus: 'Narre Warren South & Officer Campuses',
-                mobile: '0407 098 863',
+                mobile: '',
                 showMobile: true,
             });
 
@@ -88,7 +88,7 @@
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `${formData.name.replace(/\s+/g, '_')}_signature.html`;
+                a.download = `${(formData.name || 'signature').replace(/\s+/g, '_')}.html`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -109,7 +109,7 @@
                     const image = canvas.toDataURL("image/png");
                     const a = document.createElement('a');
                     a.href = image;
-                    a.download = `${formData.name.replace(/\s+/g, '_')}_signature.png`;
+                    a.download = `${(formData.name || 'signature').replace(/\s+/g, '_')}.png`;
                     a.click();
                 } catch (err) {
                     console.error(err);
@@ -146,6 +146,7 @@
                                             value={formData.name}
                                             onChange={handleChange}
                                             className="pl-10 w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                            placeholder="John Smith"
                                         />
                                     </div>
                                 </div>
@@ -163,6 +164,7 @@
                                             value={formData.role}
                                             onChange={handleChange}
                                             className="pl-10 w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                                            placeholder="Job Title"
                                         />
                                     </div>
                                 </div>
@@ -180,7 +182,7 @@
                                             value={formData.secondaryRole}
                                             onChange={handleChange}
                                             className="pl-10 w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
-                                            placeholder="e.g. PA to Principal"
+                                            placeholder="Additional title or qualification"
                                         />
                                     </div>
                                 </div>
@@ -236,6 +238,7 @@
                                                 onChange={handleChange}
                                                 disabled={!formData.showMobile}
                                                 className="pl-10 w-full rounded-md border border-gray-300 py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors disabled:bg-gray-100"
+                                                placeholder="0400 000 000"
                                             />
                                         </div>
                                     </div>
@@ -245,10 +248,10 @@
                             <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
                                 <h3 className="text-blue-800 font-semibold text-sm mb-2">Instructions</h3>
                                 <ul className="text-xs text-blue-700 space-y-1 list-disc list-inside">
-                                    <li>Click <strong>Copy for Gmail</strong> to copy to clipboard.</li>
-                                    <li>Paste it into an <strong>empty email</strong> on Gmail.</li>
-                                    <li>Copy it again from the email body.</li>
-                                    <li>Go to Gmail Settings {'>'} General {'>'} Signature and paste.</li>
+                                    <li>Click <strong>Copy</strong>.</li>
+                                    <li>Copy it to a draft email.</li>
+                                    <li>Copy it again from the draft email.</li>
+                                    <li>Paste it into your email signatures.</li>
                                     <li>For Mac Mail, use the <strong>HTML File</strong> button.</li>
                                 </ul>
                             </div>
@@ -263,7 +266,7 @@
                                 }`}
                             >
                                 {copied ? <IconCheck size={18} /> : <IconCopy size={18} />}
-                                <span>{copied ? 'Copied!' : 'Copy for Gmail'}</span>
+                                <span>{copied ? 'Copied!' : 'Copy'}</span>
                             </button>
 
                             <div className="grid grid-cols-2 gap-3">
@@ -306,10 +309,10 @@
                                                             <tr>
                                                                 <td>
                                                                     <div style={{ color: 'rgb(1,58,129)', fontFamily: 'arial,sans-serif', fontSize: '20px', fontWeight: 'bold' }}>
-                                                                        {formData.name || 'Tristan Nyhuis'}
+                                                                        {formData.name || 'Full Name'}
                                                                     </div>
                                                                     <span style={{ color: 'rgb(2,124,172)', fontFamily: 'arial,sans-serif', fontSize: '14px' }}>
-                                                                        {formData.role || 'Marketing & Communications'}
+                                                                        {formData.role || 'Job Title'}
                                                                     </span>
                                                                     {formData.secondaryRole && (
                                                                         <React.Fragment>
@@ -347,9 +350,9 @@
                                                                         <div style={{ marginTop: '5px' }}>
                                                                             <span style={{ color: '#fdbc11', fontSize: '11px', fontWeight: 'bold' }}>P:</span> <a style={{ color: '#013a81', textDecoration: 'none' }} href="tel:+61397960100" target="_blank" rel="noreferrer">03 9796 0100</a>
                                                                             
-                                                                            {formData.showMobile && formData.mobile && (
+                                                                            {formData.showMobile && (
                                                                                 <React.Fragment>
-                                                                                    <span style={{ display: 'inline-block', color: '#fdbc11', marginLeft: '8px', fontSize: '11px', fontWeight: 'bold' }}>M:</span> <span style={{ color: '#013a81', textDecoration: 'none' }}>{formData.mobile}</span>
+                                                                                    <span style={{ display: 'inline-block', color: '#fdbc11', marginLeft: '8px', fontSize: '11px', fontWeight: 'bold' }}>M:</span> <span style={{ color: '#013a81', textDecoration: 'none' }}>{formData.mobile || '0400 000 000'}</span>
                                                                                 </React.Fragment>
                                                                             )}
                                                                         </div>
